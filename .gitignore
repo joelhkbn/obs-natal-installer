@@ -1,0 +1,11 @@
+/out/
+/staging/
+*.exe
+*.zip
+*.mp4
+*.mov
+*.log
+*.bak
+.env
+Thumbs.db
+.DS_Store

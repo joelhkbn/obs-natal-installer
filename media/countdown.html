@@ -1,0 +1,17 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Countdown Natal</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;display:grid;min-height:100vh;place-items:center;overflow:hidden;color:#fff1cc;background:radial-gradient(ellipse at 50% 38%,#4f2358,transparent 55%),linear-gradient(135deg,#0a1030,#291035 75%);font:32px 'Segoe UI',sans-serif;text-align:center}main{position:relative}h1{font:40px Georgia,serif;text-transform:uppercase;letter-spacing:.3em}#timer{font:700 clamp(100px,18vw,316px)/1 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.04em}p{letter-spacing:.22em;color:#e6c687}body::before{content:'';position:absolute;inset:7%;border:1px solid #d4a95499;border-radius:14vh 14vh 2vh 2vh;pointer-events:none}
+#stock{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.26;transition:opacity .9s ease;pointer-events:none}main,body::before{z-index:1}output{text-shadow:0 8px 40px #1b0b28}
+</style>
+<div id="stock" aria-hidden="true"></div><main><h1>Ibadah Natal</h1><output id="timer" aria-label="Waktu menuju ibadah">05:00</output><p>IBADAH SEGERA DIMULAI</p></main>
+<script>
+'use strict';
+const images=['stock0.jpg','stock1.jpg','stock2.jpg','stock4.jpg','stock6.jpg','stock9.jpg','malam-natal-composite.jpg'];
+const stock=document.getElementById('stock');
+let index=0;
+const change=()=>{stock.style.backgroundImage='url("assets/stock/'+images[index%images.length]+'")';index++;};
+change();setInterval(change,12000);
+const finish=performance.now()+300000, timer=document.getElementById('timer');
+const tick=()=>{const seconds=Math.max(0,Math.ceil((finish-performance.now())/1000));timer.textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');if(seconds>0)setTimeout(tick,125);};
+tick();
+</script></html>

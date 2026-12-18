@@ -1,0 +1,60 @@
+@font-face{font-family:Cinzel;src:url("assets/cinzel.ttf")}@font-face{font-family:Script;src:url("assets/greatvibes.ttf")}
+*{box-sizing:border-box}body{margin:0;width:1920px;height:1080px;color:#fff4da;overflow:hidden;font-family:"Segoe UI",sans-serif}
+#sky{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,#61305177,transparent 52%),radial-gradient(ellipse at 78% 92%,#48204e,transparent 65%),linear-gradient(128deg,#060f30,#210e39 55%,#100e2c)}
+#sky:before{content:"";position:absolute;inset:0;background:linear-gradient(118deg,transparent 33%,#ffb24c17 47%,#ffd68b30 49%,transparent 60%);animation:light 15s ease-in-out infinite alternate}
+@keyframes light{from{opacity:.25;transform:translateX(-120px)}to{opacity:.93;transform:translateX(120px)}}
+#sky canvas{position:absolute;inset:0}
+#frame{position:absolute;inset:60px 72px;border:1px solid #eec57970;border-radius:190px 190px 12px 12px;outline:1px solid #efbc6459;outline-offset:10px}
+#crest{position:absolute;width:416px;height:416px;left:752px;top:116px;filter:drop-shadow(0 0 32px #ffae404a);animation:reveal 2s cubic-bezier(.18,.65,.3,1) both}
+@keyframes reveal{from{opacity:0;transform:scale(.77);filter:blur(12px)}to{opacity:1;transform:scale(1)}}
+#lockup{position:absolute;top:572px;text-align:center;width:100%;animation:up 1.3s .65s both}
+.small{font-size:34px;letter-spacing:11px;text-transform:uppercase}
+.gold{background:linear-gradient(110deg,#d0923c,#fff3c2,#efb658,#fff6ce,#dfac58);background-size:220% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:shine 9s ease infinite alternate}
+@keyframes shine{to{background-position:100% 0}}
+#church{font:100px/1.35 Cinzel;margin:16px 0}
+#theme{font:96px/1.35 Script;animation:up 1.4s 1s both}
+@keyframes up{from{opacity:0;transform:translateY(38px)}to{opacity:1;transform:translateY(0)}}
+#corner{position:absolute;left:86px;top:52px;width:148px;filter:drop-shadow(0 3px 9px #090420aa);animation:up .85s both}
+#ribbon{position:absolute;top:65px;left:90px;display:flex;align-items:center;gap:24px;background:linear-gradient(112deg,#0a0e30f9,#32113df5 70%,#522347ef);border:1px solid #ebc57699;border-radius:86px 12px 68px 86px;padding:4px 68px 4px 8px;box-shadow:0 10px 42px #130b242a;animation:up .9s both}
+#ribbon img{width:142px;height:142px}
+#ribbon .label{font-size:23px;letter-spacing:5px;text-transform:uppercase;color:#ffcf83}
+#ribbon .reading{font:48px/1.35 Cinzel}
+#ribbon:after,#plate:before{content:"✦";position:absolute;right:22px;top:12px;color:#ffdf96;font:32px Georgia;animation:twinkle 3s ease infinite alternate}
+@keyframes twinkle{to{opacity:.55;transform:scale(.76)}}
+#plate{position:absolute;bottom:88px;left:102px;padding:28px 98px 30px 65px;min-width:680px;max-width:1570px;background:linear-gradient(105deg,#0a1034fa,#26103afa 56%,#481542f7);border:1px solid #f7da947d;border-left:5px solid #f4c674;border-radius:3px 72px 4px 3px;opacity:0;transform:translateX(-64px);clip-path:inset(0 100% 0 0);transition:opacity .35s .15s,transform .6s,clip-path .6s cubic-bezier(.65,0,.32,1)}
+#plate:before{left:18px;top:37px;right:auto}
+#plate:after{content:"";position:absolute;bottom:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,#cb8734,#ffedb5,transparent)}
+#plate.show{opacity:1;transform:none;clip-path:inset(0);transition-delay:0s}
+#plate div{width:max-content;max-width:1380px;overflow-wrap:anywhere;white-space:normal;opacity:0;transform:translateY(13px);transition:.25s}
+#plate.show div{opacity:1;transform:none;transition:.5s .27s}
+#plate.show #role{transition-delay:.39s}
+#name{font:600 68px/1.2 Cinzel}
+#role{font:42px/1.24 "Segoe UI",sans-serif;color:#ffd587;letter-spacing:1px;margin-top:8px}
+#role:empty{display:none}
+
+#greetings{text-align:center}
+#greetings #crest{width:252px;height:252px;top:79px;left:834px;animation:emblem 30s infinite both}
+@keyframes emblem{0%,100%{opacity:0;transform:scale(.79);filter:blur(9px)}8%,94%{opacity:1;transform:none;filter:drop-shadow(0 0 30px #ffbf6859)}}
+#greetings>div{position:absolute;left:0;width:100%;animation:appear 30s both infinite}
+@keyframes appear{0%,3%,100%{opacity:0;transform:translateY(22px)}11%,92%{opacity:1;transform:none}98%{opacity:0;transform:translateY(-12px)}}
+#christmas{top:318px;font:151px/1.22 Script}
+#year{top:625px;font:145px/1.27 Script;animation-name:yearIn!important}
+@keyframes yearIn{0%,11%,100%{opacity:0;transform:translateY(22px)}20%,92%{opacity:1;transform:none}98%{opacity:0}}
+#greetings span{display:block;font:49px/1.25 Cinzel;letter-spacing:6px}
+#join{top:563px;font:italic 34px Georgia;color:#ffda95}
+#identity{top:917px;font:30px Cinzel;letter-spacing:9px}
+body[data-mode=background] #frame{display:none}
+#left,#right,#frames section{position:absolute;display:grid;place-content:center;text-align:center;left:64px;top:158px;width:1312px;height:738px}
+#right,#frames section+section{left:1416px;top:196px;width:440px;height:560px}
+#left,#right{background:radial-gradient(ellipse,#47204c,#0a102e);font:96px Script}
+#right{font:31px Cinzel;letter-spacing:4px}
+#left i,#right i{color:#f8d085;font:62px Georgia;margin-bottom:25px}
+#frames section{outline:2px solid #f2d299;outline-offset:4px;box-shadow:0 0 28px #e8b9672b}
+#headers{position:absolute;left:64px;right:64px;top:64px;display:flex;justify-content:space-between;font:39px Cinzel;letter-spacing:10px;animation:up 1s both}
+#headers span:first-child:before,#headers span+span:after{content:'';display:inline-block;width:100px;height:2px;background:#efc578;vertical-align:middle;margin:0 27px 0 0}
+#headers span+span:after{margin:0 0 0 23px}
+#seal{position:absolute;left:54px;top:916px;width:143px}
+#brand{position:absolute;left:214px;top:941px;font:25px/1.55 "Segoe UI";letter-spacing:5px;text-shadow:0 2px 8px #040421}
+#verseTheme{position:absolute;top:807px;left:1402px;width:467px;text-align:center;font:66px/1.15 Script;color:#ffe0a3;animation:up 1.2s both}
+body[data-mode=logo] #dust{mask-image:radial-gradient(ellipse 445px 76px at 960px 936px,transparent 66%,black 100%)}
+body[data-mode=background] #dust{mask-image:linear-gradient(black 58%,transparent 74%)}
