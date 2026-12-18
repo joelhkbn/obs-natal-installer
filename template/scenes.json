@@ -901,6 +901,38 @@
     },
     {
       "prev_ver": 536936450,
+      "name": "Video Countdown - MP4",
+      "uuid": "e189be4f-2bd2-4f16-9b54-fa633995b1f4",
+      "id": "ffmpeg_source",
+      "versioned_id": "ffmpeg_source",
+      "settings": {
+        "is_local_file": true,
+        "local_file": "Countdown-Natal-5-Menit.mp4",
+        "looping": false,
+        "restart_on_activate": true,
+        "close_when_inactive": true,
+        "clear_on_media_end": false,
+        "hw_decode": false
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": true,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "prev_ver": 536936450,
       "name": "04 • Countdown 5 menit",
       "uuid": "553b245b-883f-4461-9285-7bdfb3bd74b9",
       "id": "scene",
@@ -961,9 +993,64 @@
               "duration": 300
             },
             "private_settings": {}
+          },
+          {
+            "name": "Video Countdown - MP4",
+            "source_uuid": "e189be4f-2bd2-4f16-9b54-fa633995b1f4",
+            "visible": false,
+            "locked": true,
+            "rot": 0,
+            "scale_ref": {
+              "x": 1920,
+              "y": 1080
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 2,
+            "group_item_backup": false,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "pos_rel": {
+              "x": -1.7777777777777777,
+              "y": -1
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "scale_rel": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "bounds_rel": {
+              "x": 3.5555555555555554,
+              "y": 2
+            },
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 300
+            },
+            "hide_transition": {
+              "duration": 300
+            },
+            "private_settings": {}
           }
         ],
-        "id_counter": 1,
+        "id_counter": 2,
         "custom_size": false
       },
       "mixers": 0,

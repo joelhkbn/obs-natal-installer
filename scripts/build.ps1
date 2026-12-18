@@ -12,6 +12,8 @@ foreach($dir in $out,$pkg,$data,(Join-Path $data 'assets'),(Join-Path $data 'ass
 $allowed=@('background.html','bug.html','countdown.html','graphics.js','logo.html','title.html','style.css',
     'assets\mark.svg','assets\cinzel.ttf','assets\cinzel.txt','assets\greatvibes.ttf','assets\greatvibes.txt','assets\stock\KREDIT.md','assets\stock\stock0.jpg','assets\stock\stock1.jpg','assets\stock\stock2.jpg',
     'assets\stock\stock4.jpg','assets\stock\stock6.jpg','assets\stock\stock9.jpg','assets\stock\malam-natal-composite.jpg')
+Push-Location -LiteralPath $root
+try { node .\scripts\render-countdown.mjs; if($LASTEXITCODE -ne 0){throw 'Countdown render failed.'} } finally { Pop-Location }
 $manifest=[ordered]@{}
 foreach($f in $allowed){
     $source=Join-Path (Join-Path $root 'media') $f
@@ -19,6 +21,9 @@ foreach($f in $allowed){
     Copy-Item -LiteralPath $source -Destination $target
     $manifest[$f]=(Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash
 }
+$video='Countdown-Natal-5-Menit.mp4'
+Copy-Item -LiteralPath (Join-Path $root ('out/video/'+$video)) -Destination (Join-Path $data $video)
+$manifest[$video]=(Get-FileHash -LiteralPath (Join-Path $data $video) -Algorithm SHA256).Hash
 Copy-Item -LiteralPath (Join-Path $root 'README.md') -Destination (Join-Path $pkg 'BACA DULU.md')
 $encoded=New-Object System.Text.UTF8Encoding($false)
 $manifestPath=Join-Path $out 'manifest.json'

@@ -61,7 +61,7 @@ class Installer {
    if(name!=Path.GetFileName(name)||!File.Exists(Path.Combine(stage,name)))throw new InvalidDataException("Sumber tidak lengkap.");
    options["local_file"]=Path.Combine(target,name).Replace((char)92,'/');matched++;
   }
-  if(matched!=6)throw new InvalidDataException("Jumlah sumber tidak sesuai.");
+  if(matched!=7)throw new InvalidDataException("Jumlah sumber tidak sesuai.");
   return Json.Serialize(j);
  }
  static int Install(){

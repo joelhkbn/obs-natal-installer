@@ -29,9 +29,10 @@ try{
   run(0);
   const j=JSON.parse(readFileSync(dest,'utf8'));
   assert.equal(j.name,'Natal OBS V3');assert.equal(j.scene_order.length,4);
-  const refs=j.sources.map(s=>s.settings.local_file).filter(Boolean);assert.equal(refs.length,6);
+  const refs=j.sources.map(s=>s.settings.local_file).filter(Boolean);assert.equal(refs.length,7);
   for (const s of refs) assert.equal(resolve(s),join(local,basename(s)));
   assert.equal(digest(join(local,'countdown.html')),digest(target));
+  assert.equal(digest(join(local,'Countdown-Natal-5-Menit.mp4')),digest(join(packageDir,'Data','Countdown-Natal-5-Menit.mp4')));
   const hash=digest(dest);run(6);assert.equal(digest(dest),hash);
   assert.equal(readFileSync(original,'utf8'),'{"name":"Untitled"}');
   console.log('OK: dependency, running OBS, collisions, damaged payload, relocation, install and repeat without overwrites.');

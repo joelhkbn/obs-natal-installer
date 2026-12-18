@@ -12,14 +12,18 @@ assert.deepEqual(j.saved_projectors,[]);
 assert.equal(j.modules,undefined);
 assert.ok(!/([A-Z]:[\\/]|https?:\/\/|rtmps?:|stream.?key|obs64.exe\.simulasi|jojoiskal)/i.test(raw));
 const refs=j.sources.map(x=>x.settings.local_file).filter(Boolean);
-assert.equal(refs.length,6);
+assert.equal(refs.length,7);
 assert.ok(refs.includes('countdown.html'));
 for (const f of refs) {
   assert.equal(f,path.basename(f));
-  assert.ok(fs.existsSync(path.join(repo,'media',f)));
+  if(f!=='Countdown-Natal-5-Menit.mp4')assert.ok(fs.existsSync(path.join(repo,'media',f)));
 }
 assert.ok(j.sources.filter(s=>s.id==='dshow_input').every(s=>!s.settings.active&&!s.settings.video_device_id&&!s.settings.last_video_device_id));
-assert.ok(!j.sources.some(s=>s.id==='ffmpeg_source'));
+const video=j.sources.filter(s=>s.id==='ffmpeg_source');
+assert.equal(video.length,1);assert.equal(video[0].settings.local_file,'Countdown-Natal-5-Menit.mp4');
+assert.equal(video[0].settings.looping,false);assert.equal(video[0].muted,true);
+const countdown=j.sources.find(s=>s.id==='scene'&&s.name.includes('Countdown'));
+assert.equal(countdown.settings.items.find(i=>i.source_uuid===video[0].uuid).visible,false);
 const overlays=j.sources.filter(s=>s.id==='text_gdiplus');
 assert.equal(overlays.length,4);
 assert.ok(overlays.every(s=>s.settings.text===''));
