@@ -17,7 +17,7 @@ node .\tests\verify-template.mjs
 node .\tests\installer-smoke.mjs
 ```
 
-ZIP dibangun dari sumber dan aset publik yang tercantum di `scripts/build.ps1`. Ekstrak seluruh ZIP, tutup OBS, jalankan **Pasang Natal OBS.exe**; lalu buka **Scene Collection > Natal OBS V3**. Bila koleksi atau folder dengan nama itu sudah ada, pemasang berhenti tanpa menimpa. Pilih perangkat HDMI/kamera sebelum siaran. Coba semua output di Preview terlebih dulu.
+EXE mandiri dibangun dari sumber dan aset publik yang tercantum di `scripts/build.ps1`. Tutup OBS, jalankan **Pasang-Natal-OBS-v3.0.1-x64.exe** langsung (tidak perlu ZIP atau folder Data); lalu buka **Scene Collection > Natal OBS V3**. Bila koleksi atau folder dengan nama itu sudah ada, pemasang berhenti tanpa menimpa. Pilih perangkat HDMI/kamera sebelum siaran. Coba semua output di Preview terlebih dulu.
 
 ## Isi repo
 
@@ -25,4 +25,4 @@ Pemasang C#, template koleksi tanpa perangkat tersimpan, HTML/CSS/JS dan aset de
 
 ## Unduh
 
-Buka [GitHub Releases](https://github.com/joelhkbn/obs-natal-installer/releases) untuk ZIP installer lengkap dan MP4 Countdown 5 Menit yang bisa diputar langsung. MP4 tidak berisi musik; video memakai kolase dengan kredit di `media/assets/stock/KREDIT.md`.
+Buka [GitHub Releases](https://github.com/joelhkbn/obs-natal-installer/releases) untuk EXE installer mandiri dan MP4 Countdown 5 Menit yang bisa diputar langsung. MP4 tidak berisi musik; video memakai kolase dengan kredit di `media/assets/stock/KREDIT.md`.

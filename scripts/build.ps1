@@ -29,12 +29,17 @@ $encoded=New-Object System.Text.UTF8Encoding($false)
 $manifestPath=Join-Path $out 'manifest.json'
 [IO.File]::WriteAllText($manifestPath,($manifest|ConvertTo-Json -Compress),$encoded)
 $template=Join-Path $root 'template/scenes.json'
-$targetExe=Join-Path $pkg 'Pasang Natal OBS.exe'
-& $csc /nologo /target:winexe /platform:x64 "/out:$targetExe" /reference:System.Web.Extensions.dll /reference:System.Windows.Forms.dll "/resource:$template,template" "/resource:$manifestPath,manifest" (Join-Path $root 'src/Installer.cs')
+$targetExe=Join-Path $pkg 'Pasang-Natal-OBS-v3.0.1-x64.exe'
+$resources=@(foreach($key in $manifest.Keys){
+    $file=Join-Path $data $key
+    $resourceName='payload.'+$key.Replace([char]92,'/')
+    "/resource:$file,$resourceName"
+})
+& $csc /nologo /target:winexe /platform:x64 "/out:$targetExe" /reference:System.Web.Extensions.dll /reference:System.Windows.Forms.dll "/resource:$template,template" "/resource:$manifestPath,manifest" @resources (Join-Path $root 'src/Installer.cs')
 if($LASTEXITCODE -ne 0){throw 'Installer compilation failed.'}
-$zip=Join-Path $out 'OBS-Natal-V3-Windows.zip'
-Compress-Archive -LiteralPath @((Join-Path $pkg 'BACA DULU.md'),$targetExe,$data) -DestinationPath $zip -CompressionLevel Optimal
-$hash=(Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
-[IO.File]::WriteAllText((Join-Path $out 'SHA256.txt'),"$hash  OBS-Natal-V3-Windows.zip"+[Environment]::NewLine,$encoded)
+$hash=(Get-FileHash -LiteralPath $targetExe -Algorithm SHA256).Hash.ToLowerInvariant()
+$videoHash=$manifest[$video].ToLowerInvariant()
+$exeName=Split-Path -Leaf $targetExe
+[IO.File]::WriteAllText((Join-Path $out 'SHA256SUMS.txt'),("$hash  $exeName"+[Environment]::NewLine+"$videoHash  $video"+[Environment]::NewLine),$encoded)
 Write-Host "Package: $pkg"
-Write-Host "$hash  $zip"
+Write-Host "$hash  $targetExe"

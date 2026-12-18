@@ -8,6 +8,10 @@ using System.Security.Cryptography;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
+[assembly: AssemblyVersion("3.0.1.0")]
+[assembly: AssemblyFileVersion("3.0.1.0")]
+[assembly: AssemblyTitle("Pasang Natal OBS")]
+
 class Installer {
  const string Title="Natal OBS V3";
  static readonly string Here=AppDomain.CurrentDomain.BaseDirectory;
@@ -81,11 +85,14 @@ class Installer {
    Directory.CreateDirectory(stage);
    var manifest=Json.Deserialize<Dictionary<string,string>>(Resource("manifest"));
    foreach(var pair in manifest){
-    var src=Path.Combine(Here,"Data",pair.Key);var copy=Path.Combine(stage,pair.Key);
-    if(!File.Exists(src))return Result(5,"Berkas tidak ditemukan. Ekstrak seluruh ZIP terlebih dahulu.\n"+pair.Key);
-    Directory.CreateDirectory(Path.GetDirectoryName(copy));
-    File.Copy(src,copy,false);
-    if(!String.Equals(Hash(copy),pair.Value,StringComparison.OrdinalIgnoreCase))return Result(5,"Berkas rusak atau berubah. Ekstrak kembali ZIP asli.\n"+pair.Key);
+    var copy=Path.GetFullPath(Path.Combine(stage,pair.Key));
+    if(!copy.StartsWith(stage+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("Jalur aset pemasang tidak valid.");
+    using(var src=Assembly.GetExecutingAssembly().GetManifestResourceStream("payload."+pair.Key.Replace((char)92,'/'))){
+     if(src==null)return Result(5,"Aset pemasang tidak lengkap. Unduh ulang EXE rilis asli.\n"+pair.Key);
+     Directory.CreateDirectory(Path.GetDirectoryName(copy));
+     using(var dst=new FileStream(copy,FileMode.CreateNew,FileAccess.Write,FileShare.None))src.CopyTo(dst);
+    }
+    if(!String.Equals(Hash(copy),pair.Value,StringComparison.OrdinalIgnoreCase))return Result(5,"Aset pemasang rusak. Unduh ulang EXE rilis asli.\n"+pair.Key);
    }
    string data=Collection(target,stage);
    if(Running())return Result(4,closed);
@@ -111,6 +118,6 @@ class Installer {
   if(test&&!Directory.Exists(TestRoot))return 8;
   if(!test&&args.Length!=0)return 8;
   try{Application.EnableVisualStyles();return Install();}
-  catch(Exception e){return Result(9,"Pemasangan gagal. Periksa izin folder, ruang penyimpanan dan hasil ekstraksi.\n"+e.Message);}
+  catch(Exception e){return Result(9,"Pemasangan gagal. Periksa izin folder, ruang penyimpanan dan berkas EXE rilis asli.\n"+e.Message);}
  }
 }
